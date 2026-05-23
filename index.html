@@ -1,0 +1,91 @@
+﻿{% extends "app/layout.html" %}
+{% load static %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1>Мебельный магазин "Уютный дом"</h1>
+    <p class="lead">Качественная мебель из натурального дерева для вашего дома</p>
+</div>
+
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="{% static 'app/content/banner1.jpg' %}" class="d-block w-100" alt="Мебель для гостиной">
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Элегантная мебель</h2>
+                <p>Создайте уют в вашем доме с нашей коллекцией</p>
+                <a href="#" class="btn btn-primary">Узнать больше</a>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'app/content/banner2.jpg' %}" class="d-block w-100" alt="Современный интерьер">
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Современный дизайн</h2>
+                <p>Только натуральные материалы и эксклюзивные модели</p>
+                <a href="#" class="btn btn-primary">Смотреть каталог</a>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'app/content/banner3.jpg' %}" class="d-block w-100" alt="Спальня мечты">
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Спальня вашей мечты</h2>
+                <p>Комфорт и стиль для вашего отдыха</p>
+                <a href="#" class="btn btn-primary">Подробнее</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Назад</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Вперёд</span>
+    </button>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title">Только натуральные материалы</h3>
+                <p class="card-text">Мы используем массив дуба, ясеня и бука. Вся мебель сертифицирована.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title">Бесплатная доставка</h3>
+                <p class="card-text">При заказе от 30 000 рублей доставка по Москве и области — бесплатно.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title">Гарантия 5 лет</h3>
+                <p class="card-text">Мы уверены в качестве. Отремонтируем или заменим бесплатно.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="/blog/" class="btn btn-primary btn-lg">Наш блог</a>
+    <a href="/resources/" class="btn btn-secondary btn-lg">Полезные ресурсы</a>
+</div>
+
+{% endblock %}
