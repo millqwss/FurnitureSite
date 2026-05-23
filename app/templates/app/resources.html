@@ -1,0 +1,52 @@
+{% extends "app/layout.html" %}
+
+{% block title %}Полезные ресурсы{% endblock %}
+
+{% block content %}
+
+<h1 class="text-center mb-4">Полезные ресурсы</h1>
+<p class="text-center mb-5">Сайты, которые помогут вам найти вдохновение и качественную мебель</p>
+
+<div class="row">
+    <!-- САЙТ 1: HOUZZ -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <img src="../../static/app/content/houzz.png" alt="Houzz" width="64" height="64" class="mb-3">
+                <h5 class="card-title">Houzz</h5>
+                <p class="card-text">Крупнейший каталог идей для интерьера, проекты дизайнеров и советы по обустройству.</p>
+                <a href="https://www.houzz.ru/" class="btn btn-primary" target="_blank">Перейти на сайт →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- САЙТ 2: PINTEREST -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <img src="https://www.pinterest.com/favicon.ico" alt="Pinterest" width="64" height="64" class="mb-3">
+                <h5 class="card-title">Pinterest</h5>
+                <p class="card-text">Миллионы идей для дизайна интерьера, подборки стилей и цветовых решений.</p>
+                <a href="https://www.pinterest.com/" class="btn btn-primary" target="_blank">Перейти на сайт →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- САЙТ 3: HOFF -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-center h-100 shadow-sm">
+            <div class="card-body">
+                <img src="https://www.hoff.ru/favicon.ico" alt="Hoff" width="64" height="64" class="mb-3">
+                <h5 class="card-title">Hoff</h5>
+                <p class="card-text">Российский магазин современной мебели и товаров для дома.</p>
+                <a href="https://www.hoff.ru/" class="btn btn-primary" target="_blank">Перейти на сайт →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a href="/" class="btn btn-secondary">← Вернуться на главную</a>
+</div>
+
+{% endblock %}

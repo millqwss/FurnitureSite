@@ -1,0 +1,48 @@
+{% extends "app/layout.html" %}
+
+{% block title %}Видео{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Видео</h1>
+    <p class="text-center mb-5">Подборка видео о мебели и дизайне интерьера</p>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Как выбрать идеальный диван</h4>
+                </div>
+                <div class="card-body">
+                    <video controls class="w-100" poster="https://via.placeholder.com/640x360">
+                        <source src="/media/video1.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                    <p class="mt-2">Полезные советы по выбору дивана для вашей гостиной.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Тренды мебели 2025</h4>
+                </div>
+                <div class="card-body">
+                    <video controls class="w-100" poster="https://via.placeholder.com/640x360">
+                        <source src="/media/video2.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                    <p class="mt-2">Обзор самых популярных стилей и материалов в новом сезоне.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-secondary">← Вернуться на главную</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends "app/layout.html" %}
+
+{% block title %}Обратная связь{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Обратная связь</h1>
+    <p class="text-center mb-5">Мы ценим ваше мнение! Оставьте отзыв о нашем сайте.</p>
+
+    {% if form_submitted and thank_you %}
+
+    <div class="alert alert-success text-center">
+        <h3>Спасибо за ваш отзыв!</h3>
+        <p>Вы поможете нам стать лучше.</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Ваши данные:</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Имя:</strong> {{ form_data.name }}</p>
+            <p><strong>Email:</strong> {{ form_data.email }}</p>
+            <p><strong>Оценка сайта:</strong> {{ form_data.rating_display }}</p>
+            <p><strong>Как часто посещаете:</strong> {{ form_data.visit_display }}</p>
+            <p><strong>Что понравилось:</strong></p>
+            <ul>
+                {% for interest in form_data.interests_display %}
+                <li>{{ interest }}</li>
+                {% empty %}
+                <li>(ничего не выбрано)</li>
+                {% endfor %}
+            </ul>
+            <p><strong>Пожелания:</strong> {{ form_data.suggestions|default:"(не оставлено)" }}</p>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="/feedback/" class="btn btn-primary">Заполнить новый отзыв</a>
+        <a href="/" class="btn btn-secondary">Вернуться на главную</a>
+    </div>
+
+    {% else %}
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <form method="post">
+                        {% csrf_token %}
+
+
+                        <div class="mb-3">
+                            <label for="{{ form.name.id_for_label }}" class="form-label">
+                                {{ form.name.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="text-danger">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                {{ form.email.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="text-danger">{{ form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.rating.label }} <span class="text-danger">*</span></label>
+                            <div>
+                                {% for radio in form.rating %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% if form.rating.errors %}
+                            <div class="text-danger">{{ form.rating.errors }}</div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="{{ form.visit_frequency.id_for_label }}" class="form-label">
+                                {{ form.visit_frequency.label }} <span class="text-danger">*</span>
+                            </label>
+                            {{ form.visit_frequency }}
+                            {% if form.visit_frequency.errors %}
+                            <div class="text-danger">{{ form.visit_frequency.errors }}</div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.interests.label }}</label>
+                            <div>
+                                {% for checkbox in form.interests %}
+                                <div class="form-check">
+                                    {{ checkbox }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% if form.interests.errors %}
+                            <div class="text-danger">{{ form.interests.errors }}</div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="{{ form.suggestions.id_for_label }}" class="form-label">
+                                {{ form.suggestions.label }}
+                            </label>
+                            {{ form.suggestions }}
+                            {% if form.suggestions.errors %}
+                            <div class="text-danger">{{ form.suggestions.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Отправить отзыв</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+    
+    $(document).ready(function() {
+
+        var submitBtn = $('button[type="submit"]');
+
+        submitBtn.mouseover(function() {
+            $(this).css('color', '#ffcc00');  
+            $(this).css('background-color', '#0056b3');  
+        });
+
+        submitBtn.mouseout(function() {
+            $(this).css('color', '#ffffff');  
+            $(this).css('background-color', '#007bff');  
+        });
+
+        var inputFields = $('input[type="text"], input[type="email"], textarea, select');
+
+        inputFields.focus(function() {
+            $(this).css('background-color', '#fff8e1');  
+            $(this).css('border', '1px solid #ffcc00');  
+        });
+
+        inputFields.blur(function() {
+            $(this).css('background-color', '#ffffff');  
+            $(this).css('border', '1px solid #ced4da');  
+        });
+
+        $('input[type="radio"]').mouseover(function() {
+            $(this).parent().css('background-color', '#e8f0fe');
+        });
+
+        $('input[type="radio"]').mouseout(function() {
+            $(this).parent().css('background-color', 'transparent');
+        });
+        
+        $('input[type="checkbox"]').mouseover(function() {
+            $(this).parent().css('background-color', '#e8f0fe');
+        });
+
+        $('input[type="checkbox"]').mouseout(function() {
+            $(this).parent().css('background-color', 'transparent');
+        });
+
+    });
+</script>
+{% endblock %}
